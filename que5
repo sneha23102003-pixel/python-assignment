@@ -1,0 +1,21 @@
+import matplotlib.pyplot as plt
+import matplotlib.animation as animation
+
+fig, ax = plt.subplots()
+car, = plt.plot([], [], 'ro-', linewidth=3)
+ax.set_xlim(0, 50)
+ax.set_ylim(0, 20)
+
+def init():
+    car.set_data([], [])
+    return car,
+
+def animate(i):
+    x = [i, i + 3, i + 3, i, i]
+    y = [5, 5, 8, 8, 5]
+    car.set_data(x, y)
+    return car,
+
+ani = animation.FuncAnimation(fig, animate, init_func=init,frames=45, interval=100, blit=True)
+plt.title("2D Animation of a Moving Car")
+plt.show()

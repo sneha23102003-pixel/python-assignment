@@ -1,0 +1,25 @@
+import matplotlib.pyplot as plt
+
+def bresenham_line(x1, y1, x2, y2):
+    x, y = x1, y1
+    dx, dy = abs(x2 - x1), abs(y2 - y1)
+    sx = 1 if x2 > x1 else -1
+    sy = 1 if y2 > y1 else -1
+    p = 2 * dy - dx
+    points = []
+
+    for _ in range(dx + 1):
+        points.append((x, y))
+        if p >= 0:
+            y += sy
+            p -= 2 * dx
+        x += sx
+        p += 2 * dy
+    return points
+
+pts = bresenham_line(2, 2, 15, 10)
+x, y = zip(*pts)
+plt.plot(x, y, 'bo-')
+plt.title("Bresenham Line Drawing Algorithm")
+plt.grid(True)
+plt.show()

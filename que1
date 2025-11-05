@@ -1,0 +1,33 @@
+import matplotlib.pyplot as plt
+import numpy as np
+
+# Original square points
+points = np.array([[0,0], [0,5], [5,5], [5,0], [0,0]])
+
+def translate(points, tx, ty):
+    return points + np.array([tx, ty])
+
+def rotate(points, angle):
+    rad = np.radians(angle)
+    rotation_matrix = np.array([[np.cos(rad), -np.sin(rad)], [np.sin(rad), np.cos(rad)]])
+    return np.dot(points, rotation_matrix)
+
+def scale(points, sx, sy):
+    scaling_matrix = np.array([[sx, 0], [0, sy]])
+    return np.dot(points, scaling_matrix)
+
+# Transformations
+translated = translate(points, 2, 2)
+rotated = rotate(points, 45)
+scaled = scale(points, 1.5, 0.5)
+
+# Plot
+plt.figure()
+plt.plot(points[:,0], points[:,1], 'bo-', label='Original')
+plt.plot(translated[:,0], translated[:,1], 'ro-', label='Translated')
+plt.plot(rotated[:,0], rotated[:,1], 'go-', label='Rotated')
+plt.plot(scaled[:,0], scaled[:,1], 'yo-', label='Scaled')
+plt.legend()
+plt.title("2D Transformations - Translation, Rotation, Scaling")
+plt.axis('equal')
+plt.show()

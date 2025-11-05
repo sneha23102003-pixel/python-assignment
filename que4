@@ -1,0 +1,14 @@
+import matplotlib.pyplot as plt
+
+def draw_polygon(points):
+    for i in range(len(points)):
+        x1, y1 = points[i]
+        x2, y2 = points[(i + 1) % len(points)]
+        plt.plot([x1, x2], [y1, y2], 'ro-')
+
+polygon_points = [(2, 3), (8, 3), (10, 8), (5, 11), (2, 8)]
+draw_polygon(polygon_points)
+plt.title("Polygon Drawing Using Line Segments")
+plt.axis('equal')
+plt.grid(True)
+plt.show()
